@@ -1,0 +1,5 @@
+C:/Users/ValterBlande/STM32CubeIDE/workspace_2.2.0/chip_headers/CMSIS/Include/core_cm4.h:1679:22:__NVIC_EnableIRQ	16	static,ignoring_inline_asm
+../Src/adc.c:15:6:adc1_init	24	static
+../Src/adc.c:206:6:sampleRate	32	static
+../Src/adc.c:254:6:dmaADC	24	static
+../Src/adc.c:307:6:ADC1_2_IRQHandler	4	static

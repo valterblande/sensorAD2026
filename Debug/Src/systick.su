@@ -1,0 +1,2 @@
+../Src/systick.c:6:6:tickDelay	24	static
+../Src/systick.c:23:6:tickTimer	16	static

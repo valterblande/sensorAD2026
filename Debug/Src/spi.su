@@ -1,0 +1,7 @@
+C:/Users/ValterBlande/STM32CubeIDE/workspace_2.2.0/chip_headers/CMSIS/Include/core_cm4.h:1679:22:__NVIC_EnableIRQ	16	static,ignoring_inline_asm
+../Src/spi.c:10:6:ad9833_spi2_init	4	static
+../Src/spi.c:67:6:spi2_tx	16	static
+../Src/spi.c:77:6:freqOsc	32	static
+../Src/spi.c:102:6:SPI3_IRQHandler	16	static
+../Src/spi.c:127:6:com_spi3_init	8	static
+../Src/spi.c:188:6:spi3_tx	16	static

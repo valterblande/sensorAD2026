@@ -1,0 +1,3 @@
+../Src/uart.c:15:6:uartInit	4	static
+../Src/uart.c:51:6:uartSend	16	static
+../Src/uart.c:60:6:uartReceive	4	static

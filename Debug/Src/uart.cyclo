@@ -1,0 +1,3 @@
+../Src/uart.c:15:6:uartInit	1
+../Src/uart.c:51:6:uartSend	2
+../Src/uart.c:60:6:uartReceive	2

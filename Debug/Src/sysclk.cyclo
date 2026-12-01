@@ -1,0 +1,2 @@
+../Src/sysclk.c:29:6:mco_init	1
+../Src/sysclk.c:50:6:init_sysclk_pll	5
