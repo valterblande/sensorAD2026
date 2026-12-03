@@ -48,8 +48,8 @@ void adc1_init(int sr)
 	GPIOC->MODER |= (1U<<11);
 
 	//Pino - PA2 para Analog
-	//GPIOA->MODER |= (1U<<4);
-	//GPIOA->MODER |= (1U<<5);
+	GPIOA->MODER |= (1U<<4);
+	GPIOA->MODER |= (1U<<5);
 
 	//Pino - PB1 para Analog
 	GPIOB->MODER |= (1U<<2);
@@ -74,7 +74,7 @@ void adc1_init(int sr)
 	GPIOC->ASCR  |= (1U<<5);
 
 	//Analog Switch para ADC PA2
-	//GPIOA->ASCR  |= (1U<<2);
+	GPIOA->ASCR  |= (1U<<2);
 
 	//Analog Switch para ADC PB1
 	GPIOB->ASCR  |= (1U<<1);

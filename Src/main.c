@@ -8,9 +8,11 @@
 #include "dac.h"
 #include "spi.h"
 #include "fpuFuncs.h"
+#include "sinalBuffers.h"
 
 #define PA5				(1U<<5)
 #define PA9				(1U<<9)
+
 #define adcBuffSize		128
 #define loop1BuffSize   16
 #define loop2BuffSize   16
@@ -64,6 +66,7 @@
 void dmaADCCallBack(void);
 uint16_t convert4a20(int s,uint16_t value);
 void setupDefault(void);
+void clockGPIOABC();
 
 
 int countLED=0;
@@ -73,7 +76,7 @@ uint16_t adcRead=0;
 volatile uint16_t adcBuff[adcBuffSize]={1,2,3,4};
 volatile uint16_t loop1Buff[loop1BuffSize]={1,2,3,4};
 volatile uint16_t loop2Buff[loop2BuffSize]={1,2,3,4};
-uint16_t mapa[MAPASIZE];
+uint16_t mapa[50];
 
 
 
@@ -81,25 +84,42 @@ int main(void)
 {
 	//Ativa processamento em ponto flutuante
 	fpu_init();
+
+	//Configura clock para HSI em 80Mhz
+	init_sysclk_pll();//Configura CLK
+
+	//Habilita Clock para GPIOABC
+	clockGPIOABC();
+
 	//Carrega Valores default
 	setupDefault();
 
 	//Configura DMA para 4a20mA dos sensores 1 e 2
-	dac4a20Init((uint32_t)loop1Buff, (uint32_t)&(DAC1->DHR12R1), loop1BuffSize, (uint32_t)loop2Buff, (uint32_t)&(DAC1->DHR12R2), loop2BuffSize);
+	//dac4a20Init((uint32_t)loop1Buff, (uint32_t)&(DAC1->DHR12R1), loop1BuffSize, (uint32_t)loop2Buff, (uint32_t)&(DAC1->DHR12R2), loop2BuffSize);
 
 	//PA9 OUTPUT
 	GPIOA->MODER |= (1U<<18);
 	GPIOA->MODER &= ~(1U<<19);
 
-	//Configura clock para HSI em 80Mhz
-	init_sysclk_pll();//Configura CLK
+	//PB4 OUTPUT - LED placa antiga
+	GPIOB->MODER |= (1U<<8);
+	GPIOB->MODER &= ~(1U<<9);
 
-	tickTimer(200);//Tick a cada 200ms (maximo do SysTick)
+	//PB3 OUTPUT - LED placa antiga
+	GPIOB->MODER |= (1U<<6);
+	GPIOB->MODER &= ~(1U<<7);
+
+	GPIOB->ODR |= (1U<<3);
+	GPIOB->ODR |= (1U<<4);
+
+
+
+	//tickTimer(200);//Tick a cada 200ms (maximo do SysTick)
 
 	//Inicia amostragem dos sensores
-	adc1_init(mapa[ParFreqAm]);
+	//adc1_init(mapa[ParFreqAm]);
 	//Inicia DMA para dados dos sensores 1 e 2
-	dmaADC((uint32_t)&ADC1->DR, (uint32_t)adcBuff, adcBuffSize);
+	//dmaADC((uint32_t)&ADC1->DR, (uint32_t)adcBuff, adcBuffSize);
     //uartInit();
 
 	//Gerador de sinais
@@ -119,6 +139,7 @@ int main(void)
 }
 
 
+
 void SysTick_Handler(void)
 {
 
@@ -126,7 +147,7 @@ void SysTick_Handler(void)
 
 	if(countLED==5)
 	{
-		GPIOA->ODR ^= PA9;
+		//GPIOA->ODR ^= PA9;
 		countLED=0;
 	}
 
@@ -158,6 +179,7 @@ void DMA1_CH1_IRQHandler(void)
 
 }
 
+//DMA Sensor 1 4a20
 void DMA1_CH3_IRQHandler(void)
 {
 
@@ -166,6 +188,7 @@ void DMA1_CH3_IRQHandler(void)
 
 }
 
+//DMA Sensor 2 4a20
 void DMA1_CH4_IRQHandler(void)
 {
 
@@ -235,6 +258,8 @@ void dmaADCCallBack(void)
 			for(int i=1,j=0;i<size;i+=8,j++)
 			{
 			loop1Buff[j]=convert4a20(SENSOR1,adcBuff[i]);
+			//addB1D(adcBuff[i]);
+			addB1D(1000);//Teste
 			}
 
 			//Dados do sinal sensor 2
@@ -251,6 +276,8 @@ void dmaADCCallBack(void)
 			for(int i=size+1,j=loop1BuffSize/2;i<adcBuffSize;i+=8,j++)
 			{
 			loop1Buff[j]=convert4a20(SENSOR1,adcBuff[i]);
+			//addB1D(adcBuff[i]);
+			addB1D(2000);//Teste
 			}
 
 			//Dados do sinal sensor 2
@@ -294,6 +321,18 @@ void setupDefault(void)
 	mapa[ParVcSens2Ext]=2500;
 
 
+}
+
+void clockGPIOABC()
+{
+	//Habilita clock para GPIOC
+	RCC->AHB2ENR |= (1U<<2);
+
+	//Habilita clock para GPIOB
+	RCC->AHB2ENR |= (1U<<1);
+
+	//Habilita clock para GPIOA
+	RCC->AHB2ENR |= (1U<<0);
 }
 
 

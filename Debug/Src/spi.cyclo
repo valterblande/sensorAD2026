@@ -1,7 +1,7 @@
 C:/Users/ValterBlande/STM32CubeIDE/workspace_2.2.0/chip_headers/CMSIS/Include/core_cm4.h:1679:22:__NVIC_EnableIRQ	2
-../Src/spi.c:10:6:ad9833_spi2_init	1
-../Src/spi.c:67:6:spi2_tx	2
-../Src/spi.c:77:6:freqOsc	2
-../Src/spi.c:102:6:SPI3_IRQHandler	2
-../Src/spi.c:127:6:com_spi3_init	1
-../Src/spi.c:188:6:spi3_tx	2
+../Src/spi.c:26:6:ad9833_spi2_init	1
+../Src/spi.c:83:6:spi2_tx	2
+../Src/spi.c:93:6:freqOsc	2
+../Src/spi.c:118:6:SPI3_IRQHandler	9
+../Src/spi.c:180:6:com_spi3_init	1
+../Src/spi.c:250:6:spi3_tx	2

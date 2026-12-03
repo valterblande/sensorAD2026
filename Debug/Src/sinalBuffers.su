@@ -1,0 +1,3 @@
+../Src/sinalBuffers.c:19:10:removeB1D	16	static
+../Src/sinalBuffers.c:43:6:addB1D	16	static
+../Src/sinalBuffers.c:66:5:getB1Status	4	static

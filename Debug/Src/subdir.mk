@@ -9,6 +9,7 @@ C_SRCS += \
 ../Src/dac.c \
 ../Src/fpuFuncs.c \
 ../Src/main.c \
+../Src/sinalBuffers.c \
 ../Src/spi.c \
 ../Src/syscalls.c \
 ../Src/sysclk.c \
@@ -21,6 +22,7 @@ OBJS += \
 ./Src/dac.o \
 ./Src/fpuFuncs.o \
 ./Src/main.o \
+./Src/sinalBuffers.o \
 ./Src/spi.o \
 ./Src/syscalls.o \
 ./Src/sysclk.o \
@@ -33,6 +35,7 @@ C_DEPS += \
 ./Src/dac.d \
 ./Src/fpuFuncs.d \
 ./Src/main.d \
+./Src/sinalBuffers.d \
 ./Src/spi.d \
 ./Src/syscalls.d \
 ./Src/sysclk.d \
@@ -48,7 +51,7 @@ Src/%.o Src/%.su Src/%.cyclo: ../Src/%.c Src/subdir.mk
 clean: clean-Src
 
 clean-Src:
-	-$(RM) ./Src/adc.cyclo ./Src/adc.d ./Src/adc.o ./Src/adc.su ./Src/dac.cyclo ./Src/dac.d ./Src/dac.o ./Src/dac.su ./Src/fpuFuncs.cyclo ./Src/fpuFuncs.d ./Src/fpuFuncs.o ./Src/fpuFuncs.su ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/spi.cyclo ./Src/spi.d ./Src/spi.o ./Src/spi.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysclk.cyclo ./Src/sysclk.d ./Src/sysclk.o ./Src/sysclk.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su ./Src/systick.cyclo ./Src/systick.d ./Src/systick.o ./Src/systick.su ./Src/uart.cyclo ./Src/uart.d ./Src/uart.o ./Src/uart.su
+	-$(RM) ./Src/adc.cyclo ./Src/adc.d ./Src/adc.o ./Src/adc.su ./Src/dac.cyclo ./Src/dac.d ./Src/dac.o ./Src/dac.su ./Src/fpuFuncs.cyclo ./Src/fpuFuncs.d ./Src/fpuFuncs.o ./Src/fpuFuncs.su ./Src/main.cyclo ./Src/main.d ./Src/main.o ./Src/main.su ./Src/sinalBuffers.cyclo ./Src/sinalBuffers.d ./Src/sinalBuffers.o ./Src/sinalBuffers.su ./Src/spi.cyclo ./Src/spi.d ./Src/spi.o ./Src/spi.su ./Src/syscalls.cyclo ./Src/syscalls.d ./Src/syscalls.o ./Src/syscalls.su ./Src/sysclk.cyclo ./Src/sysclk.d ./Src/sysclk.o ./Src/sysclk.su ./Src/sysmem.cyclo ./Src/sysmem.d ./Src/sysmem.o ./Src/sysmem.su ./Src/systick.cyclo ./Src/systick.d ./Src/systick.o ./Src/systick.su ./Src/uart.cyclo ./Src/uart.d ./Src/uart.o ./Src/uart.su
 
 .PHONY: clean-Src
 

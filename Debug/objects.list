@@ -2,6 +2,7 @@
 "./Src/dac.o"
 "./Src/fpuFuncs.o"
 "./Src/main.o"
+"./Src/sinalBuffers.o"
 "./Src/spi.o"
 "./Src/syscalls.o"
 "./Src/sysclk.o"
